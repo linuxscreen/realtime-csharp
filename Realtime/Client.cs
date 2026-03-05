@@ -343,7 +343,7 @@ public class Client : IRealtimeClient<RealtimeSocket, RealtimeChannel>
     /// <param name="channelName">The name of the Channel to join (totally arbitrary)</param>
     /// <returns></returns>
     /// <exception cref="Exception"></exception>
-    public RealtimeChannel Channel(string channelName)
+    public RealtimeChannel Channel(string channelName, bool isPrivate = false)
     {
         var topic = $"realtime:{channelName}";
 
@@ -354,7 +354,7 @@ public class Client : IRealtimeClient<RealtimeSocket, RealtimeChannel>
             throw new Exception("Socket must exist, was `Connect` called?");
 
         var subscription = new RealtimeChannel(Socket!, topic,
-            new ChannelOptions(Options, () => AccessToken, SerializerSettings));
+            new ChannelOptions(Options, () => AccessToken, SerializerSettings, isPrivate));
         _subscriptions.Add(topic, subscription);
 
         return subscription;

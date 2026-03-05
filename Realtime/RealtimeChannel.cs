@@ -619,7 +619,7 @@ public class RealtimeChannel : IRealtimeChannel
     /// </summary>
     /// <returns></returns>
     private Push GenerateJoinPush() => new(Socket, this, ChannelEventJoin,
-        payload: new JoinPush(BroadcastOptions, PresenceOptions, PostgresChangesOptions, Options.IsPrivate));
+        payload: new JoinPush(BroadcastOptions, PresenceOptions, PostgresChangesOptions, Options.IsPrivate, Options.RetrieveAccessToken.Invoke()));
 
     /// <summary>
     /// Generates an auth push.

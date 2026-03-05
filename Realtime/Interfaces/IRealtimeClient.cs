@@ -84,7 +84,7 @@ public interface IRealtimeClient<TSocket, TChannel>: IGettableHeaders
     /// </summary>
     /// <param name="channelName"></param>
     /// <returns></returns>
-    TChannel Channel(string channelName);
+    TChannel Channel(string channelName, bool isPrivate = false);
 
     /// <summary>
     /// Adds a RealtimeChannel subscription with custom options - if a subscription exists with the same signature, the existing subscription will be returned.

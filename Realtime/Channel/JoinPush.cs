@@ -10,8 +10,12 @@ internal class JoinPush
 {
 	[JsonProperty("config")]
 	public JoinPushConfig Config { get; private set; }
+	
+	[JsonProperty("access_token")]
+	public string? AccessToken { get; private set; }
 
-	public JoinPush(BroadcastOptions? broadcastOptions = null, PresenceOptions? presenceOptions = null, List<PostgresChangesOptions>? postgresChangesOptions = null, bool? isPrivate = null)
+	public JoinPush(BroadcastOptions? broadcastOptions = null, PresenceOptions? presenceOptions = null,
+		List<PostgresChangesOptions>? postgresChangesOptions = null, bool? isPrivate = null, string? accessToken = null)
 	{
 		Config = new JoinPushConfig
 		{
@@ -20,6 +24,7 @@ internal class JoinPush
 			PostgresChanges = postgresChangesOptions ?? new List<PostgresChangesOptions>(),
 			IsPrivate = isPrivate	
 		};
+		AccessToken = accessToken;
 	}
 
 	internal class JoinPushConfig
